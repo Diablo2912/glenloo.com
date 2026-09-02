@@ -11,8 +11,7 @@ export default function Contact() {
         <p className="ct-eyebrow">Contact</p>
         <h2 className="ct-heading">Let's build something together</h2>
         <p className="ct-sub">
-          Have a role, project, or just want to talk cybersecurity? My inbox
-          is open — I usually reply within a day or two.
+          I'm always open to discussing new projects, opportunities, or collaborations. Feel free to reach out!
         </p>
 
         <a href={`mailto:${EMAIL}`} className="ct-cta">
@@ -22,7 +21,7 @@ export default function Contact() {
 
         <div className="ct-socials">
           <a
-            href="https://github.com/your-username"
+            href="https://github.com/Diablo2912"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -31,7 +30,7 @@ export default function Contact() {
             <FaGithub size={20} />
           </a>
           <a
-            href="https://linkedin.com/in/your-username"
+            href="https://linkedin.com/in/glen-loo"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -41,6 +40,7 @@ export default function Contact() {
           </a>
           <a
             href={`mailto:${EMAIL}`}
+            target="_blank"
             aria-label="Email"
             className="ct-social-link"
           >

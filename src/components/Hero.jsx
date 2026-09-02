@@ -53,7 +53,7 @@ export default function Hero() {
 
         <div className="hero-socials">
           <a
-            href="https://github.com/your-username"
+            href="https://github.com/Diablo2912"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -62,7 +62,7 @@ export default function Hero() {
             <FaGithub size={20} />
           </a>
           <a
-            href="https://linkedin.com/in/your-username"
+            href="https://linkedin.com/in/glen-loo"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
