@@ -11,22 +11,24 @@
   text-align: center;
 }
 
+.ts-heading {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1c1c1a;
+  margin: 0;
+  padding-bottom: 20px;
+}
+
 .ts-eyebrow {
   font-size: 13px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #0e5c56;
-  margin: 0 0 1rem;
-}
-
-.ts-heading {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #1c1c1a;
   margin: 0 0 2.5rem;
 }
+
 
 .ts-groups {
   display: grid;
