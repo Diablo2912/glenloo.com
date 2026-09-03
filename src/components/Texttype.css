@@ -1,7 +1,7 @@
 .text-type {
   display: inline;
   color: #535353;
-  word-break: break-word;
+  word-break: normal;
 }
 
 .text-type-cursor {
@@ -31,5 +31,11 @@
   50%,
   100% {
     opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .text-type {
+    white-space: nowrap;
   }
 }
