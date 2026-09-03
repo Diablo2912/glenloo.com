@@ -217,7 +217,7 @@
 
 /* Dark mode overrides — applied when <html> has the .dark class */
 .dark .nb-header {
-  background: #121615;
+  background: #1b1b1f;
   border-bottom-color: rgba(232, 234, 233, 0.1);
 }
 

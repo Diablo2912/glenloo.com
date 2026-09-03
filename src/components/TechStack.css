@@ -80,7 +80,7 @@
 
 /* Dark mode overrides — applied when <html> has the .dark class */
 .dark .ts {
-  background: #0b0e0d;
+  background: #1b1b1f;
 }
 
 .dark .ts-heading {
