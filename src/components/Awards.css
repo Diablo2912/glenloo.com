@@ -1,10 +1,25 @@
+/* ==========================================================
+   About window (terminal)
+   ========================================================== */
+
 .aw {
+  /* Light mode (default) */
+  /* --aw-bg: #f4f5f4; */
+  --aw-heading: #1b1b1f;
+
   width: 100%;
-  background: #1b1b1f;
+  background: var(--aw-bg);
   padding: 4rem 1.5rem;
   display: flex;
   flex-direction: column; /* Helps to */
   align-items: center;
+  transition: background 0.2s ease;
+}
+
+/* Dark mode (your original colours): follows the navbar toggle */
+.dark .aw {
+  --aw-bg: #1b1b1f;
+  --aw-heading: #fff;
 }
 
 .aw-heading {
@@ -12,10 +27,10 @@
   font-size: 28px;
   font-family: "Inter", system-ui, sans-serif;
   font-weight: 600;
-  color: #fff;
+  color: var(--aw-heading);
   margin: 0 0 2rem;
+  transition: color 0.2s ease;
 }
-
 
 .aw-window {
   width: 100%;

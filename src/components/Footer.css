@@ -1,7 +1,19 @@
+/* ==========================================================
+   Footer
+   ========================================================== */
+
 .ft {
+  /* Light mode (default) */
+  --ft-bg: #f4f5f4;
+  --ft-border: rgba(27, 27, 31, 0.1);
+  --ft-text: #5a625e;
+  --ft-heart: #dc2626;
+  --ft-name: #15803d;
+  --ft-copyright: #7a837e;
+
   width: 100%;
-  background: #1b1b1f;
-  border-top: 1px solid rgba(232, 234, 233, 0.08);
+  background: var(--ft-bg);
+  border-top: 1px solid var(--ft-border);
   padding: 3rem 1.5rem; /*Vertical - Horizontal padding*/
   display: flex;
   flex-direction: column;
@@ -9,11 +21,22 @@
   justify-content: center;
   text-align: center;
   font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* Dark mode (your original colours): follows the navbar toggle */
+.dark .ft {
+  --ft-bg: #1b1b1f;
+  --ft-border: rgba(232, 234, 233, 0.08);
+  --ft-text: #9ba39f;
+  --ft-heart: #f04747;
+  --ft-name: #4ade80;
+  --ft-copyright: #6b7570;
 }
 
 .ft-line {
   font-size: 14px;
-  color: #9ba39f;
+  color: var(--ft-text);
   margin: 0 0 0.4rem;
   display: flex;
   align-items: center;
@@ -21,21 +44,21 @@
 }
 
 .ft-tag {
-  color: #9ba39f;
+  color: var(--ft-text);
 }
 
 .ft-heart {
-  color: #f04747;
+  color: var(--ft-heart);
   font-size: 13px;
 }
 
 .ft-name {
-  color: #4ade80;
+  color: var(--ft-name);
   font-weight: 400;
 }
 
 .ft-copyright {
   font-size: 12.5px;
-  color: #6b7570;
+  color: var(--ft-copyright);
   margin: 0;
 }
