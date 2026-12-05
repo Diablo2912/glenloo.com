@@ -8,17 +8,18 @@ export default function Contact() {
   return (
     <section id="contact" className="ct">
       <div className="ct-container">
-        <p className="ct-eyebrow">Contact</p>
-        <h2 className="ct-heading">Let's build something together</h2>
+        <h2 className="ct-heading">Contact</h2>
+        <p className="ct-eyebrow">Feel free to contact me!</p>
         <p className="ct-sub">
           I'm always open to discussing new projects, opportunities, or collaborations. Feel free to reach out!
-        </p>
+        </p> 
 
         <a href={`mailto:${EMAIL}`} className="ct-cta">
           {EMAIL}
           <ArrowUpRight size={16} />
         </a>
-
+        
+        
         <div className="ct-socials">
           <a
             href="https://github.com/Diablo2912"
