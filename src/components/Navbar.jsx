@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import "./Navbar.css";
 
 const LINKS = [
@@ -8,8 +8,6 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
   { label: "Resume", href: "/resume/GlenLoo_Resume.pdf" },
 ];
-
-const RESUME = { label: "test", href: "/resume/GlenLoo_Resume.pdf" };
 
 export default function Navbar() {
   const [activeIdx, setActiveIdx] = useState(null);
@@ -37,7 +35,6 @@ export default function Navbar() {
   const clickLockTimeout = useRef(null);
 
   // Scrolls to a section by id without touching the URL.
-  // No hash is appended to the browser URL.
   const scrollToSection = (idx, href) => {
     clickLock.current = true;
     setActiveIdx(idx);
@@ -50,11 +47,9 @@ export default function Navbar() {
 
     const id = href.slice(1);
 
-    document
-      .getElementById(id)
-      ?.scrollIntoView({
-        behavior: "smooth",
-      });
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+    });
   };
 
   // Scroll back to the top without changing the URL.
@@ -74,7 +69,7 @@ export default function Navbar() {
     });
   };
 
-  // Position the sliding underline under the active/hovered link.
+  // Position the sliding pill behind the active/hovered link.
   const measure = (idx) => {
     const el = idx != null ? linkRefs.current[idx] : null;
     const track = trackRef.current;
@@ -114,22 +109,16 @@ export default function Navbar() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hoverIdx, activeIdx]);
 
-  // Apply/remove the .dark class on <html>
-  // and persist the theme choice.
+  // Apply/remove the .dark class on <html> and persist the theme choice.
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
 
-    localStorage.setItem(
-      "theme",
-      darkMode ? "dark" : "light"
-    );
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
-  // Scrollspy:
-  // Highlight whichever section is currently in view.
+  // Scrollspy: highlight whichever section is currently in view.
   useEffect(() => {
-    const sectionEls = LINKS
-      .filter((link) => link.href.startsWith("#"))
+    const sectionEls = LINKS.filter((link) => link.href.startsWith("#"))
       .map((link) => document.querySelector(link.href))
       .filter(Boolean);
 
@@ -139,29 +128,18 @@ export default function Navbar() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        // Ignore intersection updates while a click
-        // has triggered a smooth scroll.
         if (clickLock.current) {
           return;
         }
 
-        // Among sections currently intersecting the
-        // navbar's visible band, pick the one closest
-        // to the top of that band.
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              a.boundingClientRect.top -
-              b.boundingClientRect.top
-          );
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
 
         if (visible.length > 0) {
           const topId = visible[0].target.id;
 
-          const idx = LINKS.findIndex(
-            (link) => link.href === `#${topId}`
-          );
+          const idx = LINKS.findIndex((link) => link.href === `#${topId}`);
 
           if (idx !== -1) {
             setActiveIdx(idx);
@@ -171,8 +149,6 @@ export default function Navbar() {
         }
       },
       {
-        // Treat a section as current once it enters
-        // this band below the navbar.
         rootMargin: "-72px 0px -60% 0px",
         threshold: 0,
       }
@@ -192,7 +168,6 @@ export default function Navbar() {
     <header className="nb-header">
       <div className="nb-container">
         <div className="nb-row">
-
           {/* Wordmark */}
           <a
             href="#"
@@ -203,180 +178,114 @@ export default function Navbar() {
               scrollToTop();
             }}
           >
-            <span className="nb-brand-name">
-              Glen Loo
-            </span>
+            <span className="nb-brand-name">Glen Loo</span>
           </a>
 
-          {/* Desktop nav with sliding indicator */}
-          <nav
-            ref={trackRef}
-            className="nb-nav"
-            onMouseLeave={() => setHoverIdx(null)}
-          >
-            {LINKS.map((link, idx) => {
-              const isHash = link.href.startsWith("#");
-
-              return (
-                <a
-                  key={link.label}
-                  ref={(el) => {
-                    linkRefs.current[idx] = el;
-                  }}
-                  href={link.href}
-                  target={
-                    isHash ? undefined : "_blank"
-                  }
-                  rel={
-                    isHash
-                      ? undefined
-                      : "noopener noreferrer"
-                  }
-                  onMouseEnter={() =>
-                    setHoverIdx(idx)
-                  }
-                  onClick={(e) => {
-                    if (isHash) {
-                      e.preventDefault();
-                      scrollToSection(
-                        idx,
-                        link.href
-                      );
-                    }
-                  }}
-                  className={`nb-link ${
-                    idx === activeIdx
-                      ? "nb-link-active"
-                      : ""
-                  }`}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-
-            {/* Sliding underline */}
-            <span
-              className="nb-indicator"
-              style={{
-                left: indicator.left,
-                width: indicator.width,
-                opacity: indicator.ready ? 1 : 0,
-              }}
-            />
-          </nav>
-
-          {/* Right-side actions */}
-          <div className="nb-actions">
-
-            {/* Dark mode toggle */}
-            <button
-              type="button"
-              onClick={() =>
-                setDarkMode((prev) => !prev)
-              }
-              className="nb-theme-toggle"
-              aria-label={
-                darkMode
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-              }
+          {/* Right side: nav + theme toggle */}
+          <div className="nb-right">
+            {/* Desktop nav with sliding pill */}
+            <nav
+              ref={trackRef}
+              className="nb-nav"
+              onMouseLeave={() => setHoverIdx(null)}
             >
-              {darkMode ? (
-                <Sun size={18} />
-              ) : (
-                <Moon size={18} />
-              )}
-            </button>
+              {/* Sliding pill (sits behind the links) */}
+              <span
+                className="nb-indicator"
+                style={{
+                  left: indicator.left,
+                  width: indicator.width,
+                  opacity: indicator.ready ? 1 : 0,
+                }}
+              />
 
-            {/* Mobile toggle */}
-            <button
-              type="button"
-              aria-label={
-                mobileOpen
-                  ? "Close menu"
-                  : "Open menu"
-              }
-              aria-expanded={mobileOpen}
-              onClick={() =>
-                setMobileOpen((v) => !v)
-              }
-              className="nb-toggle"
-            >
-              {mobileOpen ? (
-                <X size={20} />
-              ) : (
-                <Menu size={20} />
-              )}
-            </button>
+              {LINKS.map((link, idx) => {
+                const isHash = link.href.startsWith("#");
 
+                return (
+                  <a
+                    key={link.label}
+                    ref={(el) => {
+                      linkRefs.current[idx] = el;
+                    }}
+                    href={link.href}
+                    target={isHash ? undefined : "_blank"}
+                    rel={isHash ? undefined : "noopener noreferrer"}
+                    onMouseEnter={() => setHoverIdx(idx)}
+                    onClick={(e) => {
+                      if (isHash) {
+                        e.preventDefault();
+                        scrollToSection(idx, link.href);
+                      }
+                    }}
+                    className={`nb-link ${
+                      idx === activeIdx ? "nb-link-active" : ""
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="nb-actions">
+              {/* Dark mode toggle */}
+              <button
+                type="button"
+                onClick={() => setDarkMode((prev) => !prev)}
+                className="nb-theme-toggle"
+                aria-label={
+                  darkMode ? "Switch to light mode" : "Switch to dark mode"
+                }
+              >
+                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+
+              {/* Mobile toggle */}
+              <button
+                type="button"
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen((v) => !v)}
+                className="nb-toggle"
+              >
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Mobile panel */}
       <div
-        className={`nb-mobile-panel ${
-          mobileOpen
-            ? "nb-mobile-open"
-            : ""
-        }`}
+        className={`nb-mobile-panel ${mobileOpen ? "nb-mobile-open" : ""}`}
       >
         <nav className="nb-mobile-nav">
-
           {LINKS.map((link, idx) => {
-            const isHash =
-              link.href.startsWith("#");
+            const isHash = link.href.startsWith("#");
 
             return (
               <a
                 key={link.label}
                 href={link.href}
-                target={
-                  isHash ? undefined : "_blank"
-                }
-                rel={
-                  isHash
-                    ? undefined
-                    : "noopener noreferrer"
-                }
+                target={isHash ? undefined : "_blank"}
+                rel={isHash ? undefined : "noopener noreferrer"}
                 onClick={(e) => {
                   if (isHash) {
                     e.preventDefault();
-
-                    scrollToSection(
-                      idx,
-                      link.href
-                    );
+                    scrollToSection(idx, link.href);
                   }
 
                   setMobileOpen(false);
                 }}
                 className={`nb-mobile-link ${
-                  idx === activeIdx
-                    ? "nb-mobile-link-active"
-                    : ""
+                  idx === activeIdx ? "nb-mobile-link-active" : ""
                 }`}
               >
                 {link.label}
               </a>
             );
           })}
-
-          {/* Mobile Resume CTA */}
-          {/* <a
-            href="/resume/GlenLoo_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              setMobileOpen(false)
-            }
-            className="nb-mobile-cta"
-          >
-            Resume
-            <ArrowUpRight size={14} />
-          </a> */}
-
         </nav>
       </div>
     </header>
