@@ -1,4 +1,10 @@
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px; /* Leave a space after clcking navbar to still show header */
+  scroll-padding-top: 65px; /* Leave a space after clcking navbar to still show header */
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 260px;
+    }
 }
