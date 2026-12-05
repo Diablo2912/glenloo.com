@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import TextType from "./TextType";
+import TextType from "./TextType.jsx";
 import { rotating_words } from "../constants";
 import "./Hero.css";
 
