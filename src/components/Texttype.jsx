@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./TextType.css";
+import "./Texttype.css";
 
 /**
  * TextType
