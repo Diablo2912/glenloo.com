@@ -1,7 +1,23 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import "./ProjectCard.css";
 
-const TAG_COLORS = ["#5dd0e8", "#7ee787", "#f778ba", "#f0b429", "#a78bfa"];
+// Dark mode — current vibrant colours
+const DARK_TAG_COLORS = [
+  "#5dd0e8", // Cyan
+  "#7ee787", // Green
+  "#f778ba", // Pink
+  "#f0b429", // Amber
+  "#a78bfa", // Purple
+];
+
+// Light mode — darker versions for better contrast on white
+const LIGHT_TAG_COLORS = [
+  "#16849b", // Darker cyan
+  "#218838", // Darker green
+  "#c42d78", // Darker pink
+  "#946200", // Darker amber
+  "#7048c8", // Darker purple
+];
 
 /**
  * ProjectCard
@@ -29,9 +45,34 @@ export default function ProjectCard({
   glare = true,
 }) {
   const cardRef = useRef(null);
+
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => document.documentElement.classList.contains("dark")
+  );
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsDarkMode(
+        document.documentElement.classList.contains("dark")
+      );
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const TAG_COLORS = isDarkMode
+    ? DARK_TAG_COLORS
+    : LIGHT_TAG_COLORS;
+
   const [transform, setTransform] = useState(
     "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
   );
+  
   const [glareStyle, setGlareStyle] = useState({ opacity: 0 });
 
   const handleMouseMove = (e) => {
