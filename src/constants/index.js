@@ -17,7 +17,7 @@ export const experience = [
     initials: "UOB",
     role: "Infrastructure Analyst Intern",
     org: "United Overseas Bank",
-    period: "Mar 2026 - Present",
+    period: "March 2026 - Present",
     bullets: [
       "Develop dashboards using `React.js` , `Django`.",
       // "Engineered and maintained malware unpacking, deobfuscation, and decompilation tools, reducing manual analysis time by over **10x**.",
@@ -31,9 +31,9 @@ export const experience = [
     initials: "NYP",
     role: "Infocomm & Security Student",
     org: "Nanyang Polytechnic",
-    period: "Mar 2025 - Mar 2026",
+    period: "April 2024 - April 2027",
     bullets: [
-      "Awards: Director's List Y1 S2, Y2 S1, Y2 S2. Edusave Certificate of Academic Achievement 2025.",
+      "Awards: Director's List Y1 S2, Y2 S1, Y2 S2. Edusave Certificate of Academic Achievement (2025, 2026), Good Progress Award (2026) & Skills Award (2026)",
       "NYP InfoSec Club Subcommittee.",
     ],
   },
@@ -41,7 +41,7 @@ export const experience = [
     initials: "CCKSS",
     role: "Student",
     org: "Chua Chu Kang Secondary School",
-    period: "Aug 2024 - Feb 2025",
+    period: "2020 - 2023",
     bullets: [
       "CCA: Badminton",
       "Chairperson for Values in Action (VIA) Projects in Badminton CCA (2020-2023)",
@@ -100,5 +100,7 @@ export const techStack = [
 // Awards
 export const awards = [
   "NYP Director's List Y1 S2, Y2 S1, Y2 S2",
-  "Edusave Certificate of Academic Achievement 2025",
+  "Edusave Certificate of Academic Achievement 2025, 2026",
+  "Edusave Good Progress Award 2026",
+  "Edusave Skills Award 2026",
 ];
