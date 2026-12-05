@@ -8,4 +8,12 @@ body {
   padding: 0;
   max-width: 100%;
   overflow-x: clip;
+  background-color: #fafafa; /* light mode */
+  transition: background-color 0.2s ease;
+}
+
+/* dark mode: the class is on <html>, so target both html and body */
+html.dark,
+.dark body {
+  background-color: #1b1b1f;
 }

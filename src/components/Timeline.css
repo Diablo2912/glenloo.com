@@ -9,8 +9,9 @@
   text-align: center;
   font-size: 28px;
   font-weight: 600;
-  color: #0b0e0d;
+  color: #111815;
   margin: 0 0 2rem;
+  transition: color 0.2s ease;
 }
 
 .tl-body {
@@ -24,7 +25,8 @@
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
-  background: rgba(11, 14, 13, 0.12); /* tl line colour */
+  background: #cdd3d0; /* tl line colour */
+  transition: background 0.2s ease;
 }
 
 .tl-row {
@@ -49,7 +51,7 @@
   padding-left: 1.5rem;
 }
 
-/* Marker */
+/* Marker - circle around the logo */
 .tl-marker-col {
   display: flex;
   justify-content: center;
@@ -61,7 +63,9 @@
   height: 44px;
   border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #d8dbd9;
+  border: 2px solid #b4bdb8;
+  /* ring matches the page background so the line doesn't touch the marker */
+  box-shadow: 0 0 0 4px #f4f5f4;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,48 +83,55 @@
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 9px;
   font-weight: 600;
-  color: #3f4744;
+  color: #2b3430;
   letter-spacing: 0.02em;
+  transition: color 0.2s ease;
 }
 
 /* Period label */
 .tl-period {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 13px;
-  color: #6b7570; /* Date text colour */
+  color: #56625c; /* Date text colour */
   white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 /* Card */
 .tl-card {
   max-width: 28rem;
   background: #ffffff;
-  border: 1px solid rgba(11, 14, 13, 0.08);
+  border: 1px solid rgba(11, 14, 13, 0.1);
   border-radius: 10px;
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 1px 3px rgba(11, 14, 13, 0.06);
+  box-shadow:
+    0 1px 2px rgba(11, 14, 13, 0.05),
+    0 4px 14px rgba(11, 14, 13, 0.06);
 }
 
 .tl-card-period {
   display: none;
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 12px;
-  color: #6b7570;
+  color: #56625c;
   margin: 0 0 0.4rem;
+  transition: color 0.2s ease;
 }
 
 .tl-role {
   font-size: 17px;
   font-weight: 600;
-  color: #111815;
+  color: #0f1512;
   margin: 0 0 0.15rem;
+  transition: color 0.2s ease;
 }
 
 .tl-org {
   font-size: 13px;
-  font-weight: 500;
-  color: #16a34a;
+  font-weight: 600;
+  color: #15803d;
   margin: 0 0 0.75rem;
+  transition: color 0.2s ease;
 }
 
 .tl-bullets {
@@ -131,35 +142,39 @@
   gap: 0.5rem;
 }
 
+/* Timeline card text */
 .tl-bullets li {
   font-size: 13px;
   line-height: 1.55;
-  color: #4b5750;
+  color: black;
+  transition: color 0.2s ease;
 }
 
 .tl-bullets strong {
-  color: #111815;
+  color: #0f1512;
   font-weight: 600;
+  transition: color 0.2s ease;
 }
 
 .tl-bullets code {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 12px;
-  background: #f0f2f1;
-  color: #111815;
+  background: #eef1ef;
+  color: #0f1512;
   padding: 1px 6px;
   border-radius: 4px;
-  border: 1px solid rgba(11, 14, 13, 0.1);
+  border: 1px solid rgba(11, 14, 13, 0.12);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .tl-bullet-link {
-  color: #16a34a;
+  color: #15803d;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .tl-bullet-link:hover {
-  color: #15803d;
+  color: #166534;
 }
 
 .dark .tl-bullet-link {
@@ -170,16 +185,12 @@
   color: #86efac;
 }
 
-/* Light mode (default) page background */
+/* Light mode (default) page background (matches footer and .aw) */
 .tl-page {
-  background-color: #f7f8f7;
+  background-color: #f4f5f4;
 }
 
 /* Dark Mode */
-.dark {
-  background-color: #1b1b1f;
-}
-
 .dark .tl-heading {
   color: #e8eae9;
 }
@@ -191,6 +202,7 @@
 .dark .tl-marker {
   background: #161b19;
   border: 2px solid #e8eae9;
+  box-shadow: 0 0 0 4px #1b1b1f;
 }
 
 .dark .tl-marker-initials {
@@ -241,7 +253,12 @@
 
 .tl-row .tl-card {
   transform: translateY(24px);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease-out;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease-out,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   opacity: 0;
 }
 
@@ -256,8 +273,12 @@
 .tl-row .tl-marker {
   transform: scale(0.6);
   opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s,
-    opacity 0.4s ease-out 0.15s;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s,
+    opacity 0.4s ease-out 0.15s,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .tl-row-visible {
